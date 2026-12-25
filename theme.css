@@ -1,0 +1,534 @@
+
+
+/* ==========================================
+   全站共用：深色模式切換按鈕與暗黑風格覆蓋 (theme.css)
+========================================== */
+
+/* 切換按鈕外觀（放在導覽列最右側） */
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid #d5cfc5;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #555555;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+    border-color: #8c7860;
+    color: #1a1a1a;
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------
+   深色模式啟用時的顏色覆蓋 (body.dark-mode)
+------------------------------------------ */
+body.dark-mode {
+    background-color: #161618 !important; /* 低調深炭灰底色 */
+    color: #e4e2dd !important;
+}
+
+/* 導覽列與頁尾 */
+body.dark-mode .site-header,
+body.dark-mode .blog-nav,
+body.dark-mode .about-nav,
+body.dark-mode .game-nav,
+body.dark-mode .music-nav,
+body.dark-mode .contact-nav {
+    background-color: #1e1e22 !important;
+    border-bottom-color: #2e2e34 !important;
+}
+
+body.dark-mode .footer-box,
+body.dark-mode .blog-footer,
+body.dark-mode .about-footer,
+body.dark-mode .game-footer,
+body.dark-mode .music-footer,
+body.dark-mode .contact-footer {
+    background-color: #1a1a1e !important;
+    border-top-color: #2e2e34 !important;
+    color: #999999 !important;
+}
+
+/* 導覽列文字與標題 */
+body.dark-mode .site-title,
+body.dark-mode .nav-brand,
+body.dark-mode .nav-logo,
+body.dark-mode .contact-logo,
+body.dark-mode .main-slogan,
+body.dark-mode .feed-heading,
+body.dark-mode .profile-name,
+body.dark-mode .game-heading,
+body.dark-mode .music-heading,
+body.dark-mode .contact-heading,
+body.dark-mode .section-subtitle,
+body.dark-mode .feature-body h3,
+body.dark-mode .card-title,
+body.dark-mode .player-label {
+    color: #f0ede8 !important;
+}
+
+body.dark-mode .nav-links a,
+body.dark-mode .nav-items a,
+body.dark-mode .nav-links-box a,
+body.dark-mode .contact-menu a {
+    color: #b0ada6 !important;
+}
+
+body.dark-mode .nav-links a:hover,
+body.dark-mode .nav-items a:hover,
+body.dark-mode .nav-links-box a:hover,
+body.dark-mode .contact-menu a:hover,
+body.dark-mode .nav-links a.active,
+body.dark-mode .nav-items a.active,
+body.dark-mode .nav-links-box a.active,
+body.dark-mode .contact-menu a.active {
+    color: #ffffff !important;
+}
+
+body.dark-mode .nav-links a.active::after,
+body.dark-mode .nav-items a.active::after,
+body.dark-mode .nav-links-box a.active::after,
+body.dark-mode .contact-menu a.active::after {
+    background-color: #c2a988 !important; /* 奶茶金高亮底線 */
+}
+
+/* 所有白色卡片與容器轉為質感深灰 */
+body.dark-mode .gallery-item,
+body.dark-mode .feature-box,
+body.dark-mode .article-card,
+body.dark-mode .pet-banner,
+body.dark-mode .about-container,
+body.dark-mode .game-container,
+body.dark-mode .music-container,
+body.dark-mode .contact-container {
+    background-color: #222226 !important;
+    border-color: #32323a !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 內文與次要文字調亮，確保好讀不吃力 */
+body.dark-mode .intro-text,
+body.dark-mode .feature-body p,
+body.dark-mode .card-excerpt,
+body.dark-mode .profile-bio,
+body.dark-mode .experience-list,
+body.dark-mode .game-desc,
+body.dark-mode .music-desc,
+body.dark-mode .contact-subtext,
+body.dark-mode .form-group label,
+body.dark-mode .info-row {
+    color: #c2bfb8 !important;
+}
+
+/* 小區塊與標籤背景 */
+body.dark-mode .info-row,
+body.dark-mode .music-tip,
+body.dark-mode .pet-tag,
+body.dark-mode .controls-hint,
+body.dark-mode .skill-tag {
+    background-color: #2c2c32 !important;
+    border-color: #3d3d46 !important;
+    color: #d8c7b0 !important;
+}
+
+/* 聯絡表單輸入框 */
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background-color: #1a1a1e !important;
+    border-color: #3a3a44 !important;
+    color: #f0ede8 !important;
+}
+
+/* 切換按鈕在深色模式下的樣子 */
+body.dark-mode .theme-toggle-btn {
+    border-color: #4a4a55;
+    color: #e4e2dd;
+}
+
+body.dark-mode .theme-toggle-btn:hover {
+    border-color: #c2a988;
+    color: #ffffff;
+}
+
+/* ==========================================
+   全站共用：開門進場漸入動畫 (Fade-in Up)
+========================================== */
+
+/* 1. 定義由下往上微微浮現的關鍵影格 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. 套用到各頁面的主要內容區塊 */
+.gallery-container,
+.intro-section,
+.features-container,
+.feed-heading,
+.sub-filter,
+.feed-grid,
+.pet-banner,
+.about-container,
+.game-container,
+.music-container,
+.contact-container {
+    opacity: 0; /* 動畫開始前先隱藏 */
+    animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3. 讓首頁與部落格的不同區塊「依序」浮現，層次感更好 */
+.gallery-container,
+.feed-heading {
+    animation-delay: 0.05s;
+}
+
+.intro-section,
+.sub-filter {
+    animation-delay: 0.18s;
+}
+
+.features-container,
+.feed-grid {
+    animation-delay: 0.3s;
+}
+
+.pet-banner {
+    animation-delay: 0.42s;
+}
+
+/* ==========================================
+   滑鼠點擊：奶茶金星星粒子特效
+========================================== */
+.click-star {
+    position: fixed;
+    pointer-events: none; /* 確保星星不會擋到按鈕點擊 */
+    font-size: 16px;
+    color: #8c7860;       /* 配合全站的奶茶金 */
+    user-select: none;
+    z-index: 9999;
+    animation: starFloatFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 深色模式下星星稍微調亮成暖金，會更顯眼 */
+body.dark-mode .click-star {
+    color: #d4b996;
+}
+
+@keyframes starFloatFade {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+    }
+    50% {
+        opacity: 0.9;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 22px)) scale(1.15) rotate(20deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px) * 1.4), calc(-50% - 42px)) scale(0.4) rotate(45deg);
+    }
+}
+
+/* ==========================================
+   全站共用：鳥寶路路小彩蛋徽章（左下角）
+========================================== */
+.lulu-widget {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lulu-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #8c7860;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    padding: 0;
+}
+
+.lulu-btn:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    background-color: #f7f3eb;
+}
+
+/* 彈出的對話氣泡 */
+.lulu-bubble {
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #e5e0d8;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 240px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    transform: translateX(-10px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.lulu-bubble.show {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+}
+
+/* 深色模式適配 */
+body.dark-mode .lulu-btn {
+    background-color: #222226;
+    border-color: #c2a988;
+    color: #f0ede8;
+}
+
+body.dark-mode .lulu-btn:hover {
+    background-color: #2c2c32;
+}
+
+body.dark-mode .lulu-bubble {
+    background-color: #222226;
+    border-color: #3a3a44;
+    color: #e4e2dd;
+}
+
+/* ==========================================
+   全站共用：手機版自適應排版 (RWD)
+   螢幕寬度小於等於 768px 時自動生效
+========================================== */
+@media (max-width: 768px) {
+
+    /* 1. 頂部導覽列：改為上下置中排列，按鈕自動換行不擠爆 */
+    .site-header,
+    .blog-nav,
+    .about-nav,
+    .game-nav,
+    .music-nav,
+    .contact-nav {
+        flex-direction: column !important;
+        padding: 18px 16px !important;
+        gap: 14px;
+        text-align: center;
+    }
+
+    .brand-wrapper {
+        align-items: center;
+        transform-origin: center center !important;
+    }
+
+    .nav-links,
+    .nav-items,
+    .nav-links-box,
+    .contact-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px !important;
+    }
+
+    /* 2. 全站主要容器：解除寫死的寬度，貼合手機螢幕並留白 */
+    .blog-container,
+    .about-container,
+    .game-container,
+    .music-container,
+    .contact-container {
+        width: 92% !important;
+        max-width: 100% !important;
+        margin: 25px auto 50px auto !important;
+        padding: 25px 20px !important;
+    }
+
+    /* 3. 首頁三聯照片牆與三格特色小卡：改為垂直排列 */
+    .gallery-container,
+    .features-container {
+        flex-direction: column !important;
+        gap: 18px !important;
+        margin: 25px auto !important;
+        padding: 0 16px !important;
+    }
+
+    .gallery-item img {
+        height: 300px !important; /* 手機版高度稍微縮短，瀏覽更輕鬆 */
+    }
+
+    .main-slogan {
+        font-size: 24px !important;
+    }
+
+    /* 4. 部落格三欄文章卡片與路路橫幅：改為直排滿版 */
+    .feed-heading {
+        font-size: 30px !important;
+        margin-top: 25px !important;
+    }
+
+    .feed-grid {
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    .article-card {
+        width: 100% !important;
+    }
+
+    .article-card img {
+        height: 240px !important;
+    }
+
+    .pet-banner {
+        flex-direction: column !important;
+        text-align: center;
+        padding: 24px 20px !important;
+        gap: 16px !important;
+    }
+
+    /* 5. 關於我頁面：大頭照與簡介改為上下排列 */
+    .profile-header {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 24px !important;
+    }
+
+    .profile-img-box {
+        width: 220px !important;
+        height: 270px !important;
+        margin: 0 auto;
+    }
+
+    .profile-tagline {
+        border-left: none !important;
+        padding-left: 0 !important;
+    }
+
+    /* 6. 遊戲與音樂嵌入框：調整適合手機直看的高度 */
+    .game-frame-wrapper iframe {
+        height: 400px !important;
+    }
+
+    .embed-box iframe {
+        height: 260px !important;
+    }
+
+    /* 7. 聯絡頁面快速資訊列：改為直排 */
+    .info-row {
+        flex-direction: column !important;
+        gap: 8px;
+        text-align: center;
+    }
+
+    /* 8. 右下角「回到頂部」與左下角「路路彩蛋」：貼邊微調避免遮擋文字 */
+    .back-to-top {
+        bottom: 18px !important;
+        right: 18px !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .lulu-widget {
+        bottom: 18px !important;
+        left: 18px !important;
+    }
+
+    .lulu-btn {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 18px !important;
+    }
+
+    .lulu-bubble {
+        max-width: 190px !important;
+        font-size: 12px !important;
+    }
+}
+
+
+/* ==========================================部落格：分類篩選標籤 (Filter Tags)========================================== */
+
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 32px 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #dfdbd3;
+}
+
+.filter-btn {
+    padding: 7px 18px;
+    border: 1px solid #d5cfc5;
+    background-color: #ffffff;
+    color: #666666;
+    border-radius: 20px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+    border-color: #8c7860;
+    color: #1a1a1a;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background-color: #2b2b2b;
+    border-color: #2b2b2b;
+    color: #ffffff;
+}
+
+/* 隱藏非該分類的卡片 */
+.feed-grid > .is-hidden {
+    display: none !important;
+}
+
+/* 當只篩選出一張卡片時，維持置中不靠左歪一邊 */
+.feed-grid {
+    justify-content: center;
+}
+
+/* 深色模式適配 */
+body.dark-mode .filter-bar {
+    border-bottom-color: #32323a;
+}
+
+body.dark-mode .filter-btn {
+    background-color: #222226;
+    border-color: #3a3a44;
+    color: #c2bfb8;
+}
+
+body.dark-mode .filter-btn:hover {
+    border-color: #c2a988;
+    color: #ffffff;
+}
+
+body.dark-mode .filter-btn.active {
+    background-color: #8c7860;
+    border-color: #8c7860;
+    color: #ffffff;
+}

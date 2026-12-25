@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ting's Journal - 個人空間</title>
+
+    <!-- 網頁分頁圖示 (Favicon) -->
+    <link rel="icon" href="image/favicon.png" type="image/png">
+
+    <!-- 3. 外部樣式 (External CSS) -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+
+
+    <!-- 2. 內部樣式 (Internal CSS) -->
+    <style>
+        .gallery-item img {
+            border: 1px solid #e5e0d8;
+        }
+        .footer-box {
+            text-align: center;
+            padding: 30px 0;
+            font-size: 13px;
+            color: #888888;
+            background-color: #f2eee8;
+            border-top: 1px solid #e5e0d8;
+            letter-spacing: 0.5px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部選單導覽列 (已同步加上 Game 按鈕) -->
+    <div class="site-header">
+        <div class="brand-wrapper">
+            <span class="site-title">TING'S JOURNAL</span>
+            <span class="site-subtitle">DAILY NOTES & PORTFOLIO</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="game.html">Game</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="theme-toggle" class="theme-toggle-btn">🌙 深色</button></li>
+
+        </ul>
+    </div>
+
+    <!-- 1. 行內樣式 (In-Line CSS) 示範：三聯照片牆 -->
+    <div id="gallery" class="gallery-container" style="margin-top: 35px;">
+        <div class="gallery-item">
+            <img src="image/photo1.jpg" alt="生活剪影 1">
+        </div>
+        <div class="gallery-item">
+            <img src="image/me.jpg" alt="個人主要肖像">
+        </div>
+        <div class="gallery-item">
+            <img src="image/photo2.jpg" alt="生活剪影 2">
+        </div>
+    </div>
+
+    <!-- 中間標題與引言區 -->
+    <div id="about" class="intro-section">
+        <h1 class="main-slogan">記錄生活，也記錄成長</h1>
+        <br>
+        <p class="intro-text">
+            熱愛捕捉日常的光影細節，也享受親手編織網頁的探索過程。<br>
+            這裡存放著我的視覺筆記、學習心得與生活故事。
+        </p>
+        <a href="about.html" class="explore-btn">探索更多關於我 →</a>
+    </div>
+
+    <!-- 三格特色亮點卡片 -->
+    <div class="features-container">
+        <div class="feature-box">
+            <img src="image/feat1.jpg" alt="日常攝影" class="feature-thumb">
+            <div class="feature-body">
+                <h3>日常攝影</h3>
+                <p>用鏡頭凝結日常的午後光線與街角角落，把平凡化作畫面裡的溫度。</p>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <img src="image/feat2.jpg" alt="前端學習" class="feature-thumb">
+            <div class="feature-body">
+                <h3>前端學習</h3>
+                <p>探索 HTML 與 CSS 的結構語言，從零打造乾淨、有溫度的個人網站。</p>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <img src="image/feat3.jpg" alt="生活隨筆" class="feature-thumb">
+            <div class="feature-body">
+                <h3>生活隨筆</h3>
+                <p>在忙碌的步調裡練習感受日常，寫下關於閱讀、設計與生活的思考。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <div id="contact" class="footer-box">
+        <p>© Ting. All Rights Reserved ｜ 網頁設計期末作業 ｜ <a href="contact.html">聯絡我</a></p>
+    </div>
+    <!-- 回到頂部浮動小按鈕 -->
+    <a href="#" class="back-to-top" title="回到頂部">↑</a>
+
+    <script src="theme.js"></script>
+
+</body>
+</html>

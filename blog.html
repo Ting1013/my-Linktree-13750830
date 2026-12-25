@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Feed - Ting 的日常動態</title>
+
+    <!-- 網頁分頁圖示 (Favicon) -->
+    <link rel="icon" href="image/favicon.png" type="image/png">
+
+    <!-- 3. 外部樣式 (External CSS) -->
+    <link rel="stylesheet" href="blog.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <!-- 2. 內部樣式 (Internal CSS) -->
+    <style>
+        .blog-footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999999;
+            padding: 30px 0;
+            background-color: #f5f2eb;
+            border-top: 1px solid #e5e0d8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部選單導覽列 (單一乾淨版本) -->
+    <div class="blog-nav">
+        <div class="brand-wrapper">
+            <span class="nav-brand">TING'S JOURNAL</span>
+            <span class="site-subtitle">DAILY NOTES & PORTFOLIO</span>
+        </div>
+        <ul class="nav-items">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="game.html">Game</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="theme-toggle" class="theme-toggle-btn">🌙 深色</button></li>
+
+        </ul>
+    </div>
+
+    <!-- 主內容區塊 -->
+    <div class="blog-container">
+
+        <!-- 1. 行內樣式 (In-Line CSS) 示範 -->
+        <h1 class="feed-heading" style="letter-spacing: 2px;">The Feed</h1>
+        <!-- 分類篩選標籤列 -->
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">全部 All</button>
+            <button type="button" class="filter-btn" data-filter="life">生活穿搭</button>
+            <button type="button" class="filter-btn" data-filter="game">遊戲日常</button>
+            <button type="button" class="filter-btn" data-filter="music">音樂清單</button>
+        </div>
+
+
+        <!-- 三張白底卡片排列 -->
+        <div class="feed-grid">
+
+            <!-- 卡片 1 -->
+            <div class="article-card" data-category="life">
+                <img src="image/post1.jpg" alt="萊絲利捲髮型與穿搭">
+                <div class="card-content">
+                    <p class="card-meta">Life & Style</p>
+                    <p class="card-title">燙過最滿意的髮型：萊絲利捲</p>
+                    <p class="card-excerpt">平常最喜歡逛街挑衣服，這次嘗試燙了萊絲利捲，整體俐落又帶點隨性，意外契合最近的穿搭風格！</p>
+                </div>
+            </div>
+
+            <!-- 卡片 2 -->
+            <div class="article-card" data-category="game">
+                <img src="image/post2.jpg" alt="遊戲實況與日常">
+                <div class="card-content">
+                    <p class="card-meta">Gaming Zone</p>
+                    <p class="card-title">各大遊戲通吃：沒事就來一場的自信玩家日常</p>
+                    <p class="card-excerpt">沒事最喜歡待在螢幕前打電動，各類型遊戲都有涉獵，對自己的操作跟觀念實力還算挺有自信的！</p>
+                </div>
+            </div>
+
+            <!-- 卡片 3：已加上點擊跳轉到 music.html -->
+            <a href="music.html" data-category="music" style="text-decoration: none; color: inherit; display: block;">
+                <div class="article-card">
+                    <img src="image/post3.jpg" alt="日文音樂清單">
+                    <div class="card-content">
+                        <p class="card-meta">Music & City · 4 min read</p>
+                        <p class="card-title">耳機裡全是 J-POP：出門走走與放空歌單</p>
+                        <p class="card-excerpt">平常喜歡自己跑到外面逛街放風，雖然日文還不太會，但耳機裡永遠少不了日文歌的陪伴，節奏感讓人心情放鬆。→</p>
+                    </div>
+                </div>
+            </a>
+
+
+
+        </div>
+
+        <br><br>
+
+        <!-- 寵物鳥路路橫幅專區 -->
+        <div class="pet-banner">
+            <div class="pet-img-box">
+                <img src="image/lulu.jpg" alt="寵物鳥路路">
+            </div>
+            <div class="pet-text-box">
+                <span class="pet-tag">FAMILY PET · BIRD</span>
+                <p class="card-title" style="margin-bottom: 8px;">家中的生活夥伴 —— 寵物鳥「路路」</p>
+                <p class="card-excerpt">
+                    除了出門逛街跟游泳運動，家裡最熱鬧的成員就是我的寵物鳥「路路」。每天看著牠跳來跳去就覺得特別療癒，也是我生活不可或缺的一部分。
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 頁尾 -->
+    <div class="blog-footer">
+        <p>© Ting. All Rights Reserved ｜ 部落格動態牆展示</p>
+    </div>
+    <!-- 回到頂部浮動小按鈕 -->
+    <a href="#" class="back-to-top" title="回到頂部">↑</a>
+
+    <script src="theme.js"></script>
+
+        <!-- 部落格分類篩選腳本 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            const cards = document.querySelectorAll(".feed-grid > [data-category]");
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    // 切換按鈕高亮狀態
+                    filterBtns.forEach(function (b) {
+                        b.classList.remove("active");
+                    });
+                    btn.classList.add("active");
+
+                    const target = btn.getAttribute("data-filter");
+
+                    // 篩選顯示對應分類的卡片
+                    cards.forEach(function (card) {
+                        const category = card.getAttribute("data-category");
+                        if (target === "all" || category === target) {
+                            card.classList.remove("is-hidden");
+                        } else {
+                            card.classList.add("is-hidden");
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Zone - Ting 的貪吃蛇</title>
+    <link rel="icon" href="image/favicon.png" type="image/png">
+    <link rel="stylesheet" href="game.css">
+        <link rel="stylesheet" href="theme.css">
+
+    <style>
+        .game-footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999999;
+            padding: 30px 0;
+            background-color: #ece8df;
+            border-top: 1px solid #ded9ce;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <div class="game-nav">
+        <div class="brand-wrapper">
+            <span class="nav-logo">TING'S JOURNAL</span>
+            <span class="site-subtitle">DAILY NOTES & PORTFOLIO</span>
+        </div>
+        <ul class="nav-links-box">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="game.html" class="active">Game</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="theme-toggle" class="theme-toggle-btn">🌙 深色</button></li>
+
+        </ul>
+    </div>
+
+    <!-- 遊戲主內容區 -->
+    <!-- 遊戲主內容區 -->
+    <div class="game-container">
+        <h1 class="game-heading" id="game-title">Snake Game (Unity Web)</h1>
+        <p class="game-desc" id="game-desc">
+            這是我用 Unity 製作的貪吃蛇小遊戲！點擊畫面後即可開始遊玩，歡迎挑戰最高分。
+        </p>
+
+        <!-- 遊戲切換按鈕列 -->
+        <div class="game-switcher">
+            <button type="button" class="game-switch-btn active" data-game="snake">🐍 貪吃蛇</button>
+            <button type="button" class="game-switch-btn" data-game="flappy">🐦 飛行鳥</button>
+        </div>
+
+        <!-- 使用 iframe 嵌入遊戲（預設載入貪吃蛇） -->
+        <div class="game-frame-wrapper">
+            <iframe id="game-frame" src="snake_game/index.html" title="Ting 的小遊戲"></iframe>
+        </div>
+
+        <br>
+        <div class="controls-hint" id="game-hint">
+            操作提醒：先用滑鼠點擊一下遊戲畫面取得焦點，再使用方向鍵或 WASD 控制移動
+        </div>
+    </div>
+
+
+        <br>
+        <div class="controls-hint">
+            操作提醒：先用滑鼠點擊一下遊戲畫面取得焦點，再使用方向鍵或 WASD 控制移動
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <div class="game-footer">
+        <p>© Ting. All Rights Reserved ｜ 遊戲專區展示 ｜ <a href="index.html">返回首頁</a></p>
+    </div>
+    <!-- 回到頂部浮動小按鈕 -->
+    <a href="#" class="back-to-top" title="回到頂部">↑</a>
+
+    <script src="theme.js"></script>
+
+
+        <!-- 遊戲切換腳本 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const gameData = {
+                snake: {
+                    title: "Snake Game (Unity Web)",
+                    desc: "這是我用 Unity 製作的貪吃蛇小遊戲！點擊畫面後即可開始遊玩，歡迎挑戰最高分。",
+                    src: "snake_game/index.html",
+                    hint: "操作提醒：先用滑鼠點擊一下遊戲畫面取得焦點，再使用方向鍵或 WASD 控制移動"
+                },
+                flappy: {
+                    title: "Flappy Bird (飛行鳥)",
+                    desc: "控制小鳥穿梭管子之間的小遊戲！考驗反應力與節奏感，看看你能飛過幾根管子。",
+                    src: "flappy_bird/index.html",
+                    hint: "操作提醒：先用滑鼠點擊一下遊戲畫面取得焦點，再按空白鍵（Space）讓小鳥起飛"
+                }
+            };
+
+            const buttons = document.querySelectorAll(".game-switch-btn");
+            const frame = document.getElementById("game-frame");
+            const titleEl = document.getElementById("game-title");
+            const descEl = document.getElementById("game-desc");
+            const hintEl = document.getElementById("game-hint");
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const key = btn.getAttribute("data-game");
+                    const info = gameData[key];
+                    if (!info) return;
+
+                    // 切換按鈕高亮
+                    buttons.forEach(function (b) {
+                        b.classList.remove("active");
+                    });
+                    btn.classList.add("active");
+
+                    // 切換遊戲畫面與文字說明
+                    frame.src = info.src;
+                    titleEl.textContent = info.title;
+                    descEl.textContent = info.desc;
+                    hintEl.textContent = info.hint;
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

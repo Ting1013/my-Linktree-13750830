@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>J-POP Playlist - Ting 的私房歌單</title>
+    <link rel="icon" href="image/favicon.png" type="image/png">
+    <link rel="stylesheet" href="music.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <style>
+        .music-footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999999;
+            padding: 30px 0;
+            background-color: #ece8df;
+            border-top: 1px solid #ded9ce;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <div class="music-nav">
+        <div class="brand-wrapper">
+            <span class="nav-logo">TING'S JOURNAL</span>
+            <span class="site-subtitle">DAILY NOTES & PORTFOLIO</span>
+        </div>
+        <ul class="nav-links-box">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="game.html">Game</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="theme-toggle" class="theme-toggle-btn">🌙 深色</button></li>
+
+        </ul>
+    </div>
+
+    <!-- 主內容區 -->
+    <div class="music-container">
+        <a href="blog.html" class="back-link">← 返回部落格動態牆</a>
+        <h1 class="music-heading">耳機裡全是 J-POP：出門走走與放空歌單</h1>
+        <p class="music-desc">
+            平常喜歡自己跑到外面逛街放風，雖然日文還不太會，但耳機裡永遠少不了日文歌的陪伴。<br>
+            這裡整理了幾首我最近常單曲循環的歌單，直接按播放就能一起聽！
+        </p>
+
+        <!-- 區塊 1：Spotify 嵌入播放器 -->
+        <div class="player-section">
+            <p class="player-label">Spotify 精選播放清單</p>
+            <div class="embed-box">
+                <!-- 把下方這整段 <iframe> 換成你在 Spotify 複製的「嵌入程式碼」 -->
+                <iframe data-testid="embed-iframe" style="border-radius:12px" 
+                src="https://open.spotify.com/embed/artist/0ixzjrK1wkN2zWBXt3VW3W?utm_source=generator&si=2df4d4d1eb77414d" 
+                width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media;fullscreen; picture-in-picture" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- 區塊 2：YouTube 嵌入影片/MV -->
+        <div class="player-section">
+            <p class="player-label">YouTube 推薦單曲 MV</p>
+            <div class="embed-box">
+                <!-- 把下方這整段 <iframe> 換成你在 YouTube 複製的「嵌入程式碼」 -->
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/kxs9Su_mbpU?si=L-BhMGyDJH0HtTp8"
+                title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;
+                picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- 給觀眾的互動推薦區 -->
+        <div class="music-tip" style="text-align: center;">
+            <p style="margin: 0 0 12px 0; font-size: 14px; color: #555555;">
+                <strong>這幾首歌還合你的胃口嗎？</strong><br>
+                如果你耳機裡也有藏著私房 J-POP 或任何百聽不膩的歌，歡迎推薦給我一起循環播放！
+            </p>
+            <a href="contact.html" class="recommend-btn">去留言板推歌給我 →</a>
+        </div>
+
+    <!-- 頁尾 -->
+    <div class="music-footer">
+        <p>© Ting. All Rights Reserved ｜ 音樂專頁展示 ｜ <a href="index.html">返回首頁</a></p>
+    </div>
+    <!-- 回到頂部浮動小按鈕 -->
+    <a href="#" class="back-to-top" title="回到頂部">↑</a>
+
+    <script src="theme.js"></script>
+
+</body>
+</html>

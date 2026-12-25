@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Me - 聯絡 我</title>
+
+    <!-- 網頁分頁圖示 (Favicon) -->
+    <link rel="icon" href="image/favicon.png" type="image/png">
+
+    <!-- 3. 外部樣式 (External CSS) -->
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <!-- 2. 內部樣式 (Internal CSS) -->
+    <style>
+        .contact-footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999999;
+            padding: 30px 0;
+            background-color: #e9e6df;
+            border-top: 1px solid #dcd7ce;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部選單導覽列 (單一乾淨版本) -->
+    <div class="contact-nav">
+        <div class="brand-wrapper">
+            <span class="contact-logo">TING'S JOURNAL</span>
+            <span class="site-subtitle">DAILY NOTES & PORTFOLIO</span>
+        </div>
+        <ul class="contact-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="game.html">Game</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><button id="theme-toggle" class="theme-toggle-btn">🌙 深色</button></li>
+
+        </ul>
+    </div>
+
+    <!-- 主內容容器 -->
+    <div class="contact-container">
+
+        <!-- 1. 行內樣式 (In-Line CSS) 示範 -->
+        <h1 class="contact-heading" style="letter-spacing: 1.5px;">Say Hello!</h1>
+        <p class="contact-subtext">
+            想推薦你的歌單？想要找隊友組隊打遊戲？<br>
+            還是想聊聊衣服穿搭、看電影心得？歡迎在下方留個言跟我打聲招呼！
+        </p>
+
+        <!-- 快速資訊小欄 -->
+        <div class="info-row">
+            <div><strong>Location:</strong> 台灣</div>
+            <div><strong>Favorite:</strong> J-POP & Gaming</div>
+            <div><strong>Pet:</strong> 鸚鵡路路</div>
+        </div>
+
+        <!-- 留言表單 -->
+        <form action="#" method="post">
+            <div class="form-group">
+                <label for="name">怎麼稱呼你：</label>
+                <input type="text" id="name" name="user_name" placeholder="請輸入你的暱稱或名字">
+            </div>
+
+            <div class="form-group">
+                <label for="email">電子信箱：</label>
+                <input type="email" id="email" name="user_email" placeholder="example@gmail.com">
+            </div>
+
+            <div class="form-group">
+                <label for="message">想說的話 / 推薦歌單或遊戲：</label>
+                <textarea id="message" name="user_message" rows="5" placeholder="歡迎留下任何想分享的心得或話語..."></textarea>
+            </div>
+
+            <button type="button" class="submit-btn">傳送訊息 (Send Message)</button>
+        </form>
+
+    </div>
+
+    <!-- 頁尾 -->
+    <div class="contact-footer">
+        <p>© Ting. All Rights Reserved ｜ 聯絡專頁展示 ｜ <a href="index.html">返回首頁</a></p>
+    </div>
+    <!-- 回到頂部浮動小按鈕 -->
+    <a href="#" class="back-to-top" title="回到頂部">↑</a>
+
+    <script src="theme.js"></script>
+
+        <!-- 互動感謝彈窗 (預設隱藏) -->
+    <div id="thank-you-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon">💌</div>
+            <h2 class="modal-title">收到你的訊息囉！</h2>
+            <p class="modal-text" id="modal-greeting">
+                謝謝你的留言與推薦，Ting 之後會找時間去聽聽看／試試看！
+            </p>
+            <button type="button" id="close-modal-btn" class="modal-close-btn">太好了，關閉視窗</button>
+        </div>
+    </div>
+
+    <!-- 表單送出互動腳本 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.querySelector(".contact-container form");
+            const submitBtn = document.querySelector(".submit-btn");
+            const modal = document.getElementById("thank-you-modal");
+            const closeBtn = document.getElementById("close-modal-btn");
+            const greeting = document.getElementById("modal-greeting");
+
+            const nameInput = document.getElementById("name");
+            const messageInput = document.getElementById("message");
+
+            // 點擊「傳送訊息」按鈕
+            submitBtn.addEventListener("click", function () {
+                const userName = nameInput.value.trim();
+                const userMsg = messageInput.value.trim();
+
+                // 簡單檢查是否有寫留言
+                if (!userMsg) {
+                    alert("請先輸入想說的話或推薦的歌單／遊戲再送出喔！");
+                    messageInput.focus();
+                    return;
+                }
+
+                // 如果有填名字，就客製化稱呼對方
+                if (userName) {
+                    greeting.textContent = `嗨 ${userName}，謝謝你的留言與推薦！Ting 之後會找時間去聽聽看／試試看。`;
+                } else {
+                    greeting.textContent = "謝謝你的留言與推薦！Ting 之後會找時間去聽聽看／試試看。";
+                }
+
+                // 顯示感謝視窗並清空表單
+                modal.classList.add("show");
+                form.reset();
+            });
+
+            // 點擊關閉按鈕
+            closeBtn.addEventListener("click", function () {
+                modal.classList.remove("show");
+            });
+
+            // 點擊彈窗外面的半透明黑底也能關閉
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) {
+                    modal.classList.remove("show");
+                }
+            });
+        });
+    </script>
+
+
+</body>
+</html>

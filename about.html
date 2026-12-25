@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Me - 關於 我</title>
+
+    <!-- 網頁分頁圖示 (Favicon) -->
+    <link rel="icon" href="image/favicon.png" type="image/png">
+
+    <!-- 3. 外部樣式 (External CSS) -->
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <!-- 2. 內部樣式 (Internal CSS) -->
+    <style>
+        .about-footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999999;
+            padding: 30px 0;
+            background-color: #ece8df;
+            border-top: 1px solid #ded9ce;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部選單導覽列 (單一乾淨版本) -->
+    <div class="about-nav">
+        <div class="brand-wrapper">
+            <span class="nav-logo">TING'S JOURNAL</span>
+            <span class="site-subtitle">DAILY NOTES & PORTFOLIO</span>
+        </div>
+        <ul class="nav-links-box">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="game.html">Game</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="theme-toggle" class="theme-toggle-btn">🌙 深色</button></li>
+
+        </ul>
+    </div>
+
+    <!-- 主內容白底卡片容器 -->
+    <div class="about-container">
+
+        <!-- 上方：個人形象照 + 基本簡介 -->
+        <div class="profile-header">
+            <div class="profile-img-box">
+                <img src="image/about me.jpg" alt="Ting 的個人照片">
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name">嗨，我是 廷Ting！</h1>
+                <!-- 1. 行內樣式 (In-Line CSS) 示範 -->
+                <p class="profile-tagline" style="border-left: 3px solid #8c7860; padding-left: 8px;">
+                    生活探索者 ｜ 喜歡穿搭 ｜ 嘗試新事物的行動派
+                </p>
+                <p class="profile-bio">
+                    我的生活很直覺也很簡單：喜歡逛街挑衣服、看電影、自己跑去外面探險；<br>
+                    平常很喜歡接觸不同的工作與領域，讓自己隨時體驗新環境與新技能。<br>
+                    <br>
+                    家裡養了一隻叫「路路」的寵物鳥，最喜歡的運動是游泳——因為比起騎機車騎到腰痠背痛，在水裡划水舒服自在多了！
+                </p>
+            </div>
+        </div>
+
+        <!-- 下方區塊 1：生活特質清單 -->
+        <h2 class="section-subtitle">關於我的生活特質與日常</h2>
+        <ul class="experience-list">
+            <li><strong>多樣嘗試</strong>：喜歡接觸各種類型的工作環境，把探索新事物當成一種生活累積。</li>
+            <li><strong>遊戲涉獵</strong>：各大遊戲平台都有接觸，對操作實力與反應頗具自信。</li>
+            <li><strong>音樂偏好</strong>：耳機清單裡幾乎清一色都是日文歌，旋律一來整天的心情就對了。</li>
+            <li><strong>休閒首選</strong>：看電影放鬆、假日游泳運動，或者偷偷打扮穿搭去市區逛街。</li>
+        </ul>
+
+        <br>
+
+        <!-- 下方區塊 2：代表關鍵字 -->
+        <h2 class="section-subtitle">個人關鍵字標籤</h2>
+        <div>
+            <span class="skill-tag">帥哥</span>
+            <span class="skill-tag">逛街穿搭</span>
+            <span class="skill-tag">日文歌單沉浸</span>
+            <span class="skill-tag">電玩玩家</span>
+            <span class="skill-tag">游泳運動</span>
+            <span class="skill-tag">鳥寶路路</span>
+            <span class="skill-tag">跨領域新工作嘗試</span>
+        </div>
+
+    </div>
+
+    <!-- 頁尾 -->
+    <div class="about-footer">
+        <p>© Ting. All Rights Reserved ｜ 關於我專頁展示</p>
+    </div>
+    <!-- 回到頂部浮動小按鈕 -->
+    <a href="#" class="back-to-top" title="回到頂部">↑</a>
+
+    <script src="theme.js"></script>
+
+</body>
+</html>

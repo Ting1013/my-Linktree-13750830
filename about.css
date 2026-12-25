@@ -1,0 +1,243 @@
+/* ==========================================
+   TING'S JOURNAL - 關於我專用樣式表 (about.css)
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f7f5f0;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    color: #333333;
+}
+
+/* 頂部導覽列：鎖定左右兩端 */
+.about-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 70px 24px 85px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e0d8;
+    width: 100%;
+}
+
+.brand-wrapper {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transform-origin: left center;
+    transition: transform 0.35s ease;
+}
+
+.brand-wrapper:hover {
+    transform: scale(1.06);
+}
+
+.nav-logo {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #1a1a1a;
+    transition: color 0.3s;
+}
+
+.brand-wrapper:hover .nav-logo {
+    color: #8c7860;
+}
+
+.site-subtitle {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #8c7860;
+    margin-top: 2px;
+}
+
+/* 右側純文字浮動選單 */
+.nav-links-box {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links-box a {
+    display: inline-block;
+    text-decoration: none;
+    color: #666666;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 6px 0;
+    position: relative;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.nav-links-box a:hover {
+    color: #111111;
+    transform: translateY(-3px);
+}
+
+.nav-links-box a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background-color: #8c7860;
+    transition: width 0.3s ease;
+}
+
+.nav-links-box a:hover::after {
+    width: 100%;
+}
+
+.nav-links-box a.active {
+    color: #111111 !important;
+    font-weight: bold;
+    transform: translateY(-2px);
+}
+
+.nav-links-box a.active::after {
+    width: 100% !important;
+    height: 2px;
+    background-color: #111111 !important;
+}
+
+/* 中央內容卡片 */
+.about-container {
+    width: 880px;
+    margin: 40px auto 60px auto;
+    background-color: #ffffff;
+    padding: 45px 50px;
+    border-radius: 8px;
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.04),
+        0 14px 28px -4px rgba(40, 35, 30, 0.08);
+}
+
+/* 上半部：左圖右文排版 */
+.profile-header {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 35px;
+    margin-bottom: 35px;
+}
+
+/* 流光呼吸大頭照相框動畫 */
+@keyframes borderGlow {
+    0% {
+        background-position: 0% 50%;
+        box-shadow: 0 8px 20px -4px rgba(45, 35, 25, 0.22);
+    }
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 0 14px 28px -2px rgba(140, 120, 96, 0.35);
+    }
+    100% {
+        background-position: 0% 50%;
+        box-shadow: 0 8px 20px -4px rgba(45, 35, 25, 0.22);
+    }
+}
+
+.profile-img-box {
+    width: 270px;
+    height: 330px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    padding: 4px;
+    background: linear-gradient(135deg, #8c7860, #e9e5de, #4a3e35, #c2b5a5);
+    background-size: 300% 300%;
+    animation: borderGlow 4s ease infinite;
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.08),
+        0 16px 30px -4px rgba(40, 35, 28, 0.25);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    overflow: hidden;
+}
+
+.profile-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    background-color: #e9e5de;
+    transition: transform 0.4s ease;
+}
+
+.profile-img-box:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+        0 12px 20px rgba(0, 0, 0, 0.12),
+        0 28px 45px -4px rgba(35, 28, 20, 0.38);
+}
+
+.profile-img-box:hover img {
+    transform: scale(1.05);
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-name {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 32px;
+    margin: 0 0 10px 0;
+    color: #111111;
+}
+
+.profile-tagline {
+    font-size: 15px;
+    color: #8c7860;
+    margin: 0 0 15px 0;
+    font-weight: bold;
+}
+
+.profile-bio {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #555555;
+    margin: 0;
+}
+
+/* 下半部：清單與標籤區塊 */
+.section-subtitle {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 20px;
+    color: #222222;
+    margin: 25px 0 15px 0;
+}
+
+.experience-list {
+    padding-left: 20px;
+    line-height: 2;
+    font-size: 14px;
+    color: #555555;
+}
+
+.skill-tag {
+    display: inline-block;
+    background-color: #f2eee5;
+    color: #655442;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-right: 8px;
+    margin-bottom: 10px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.skill-tag:hover {
+    background-color: #e2dac9;
+    transform: translateY(-2px);
+}
