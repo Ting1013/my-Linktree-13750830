@@ -1,133 +1,114 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Snake</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ting's Journal - 個人空間</title>
+
+    <!-- 網頁分頁圖示 (Favicon) -->
+    <link rel="icon" href="image/favicon.png" type="image/png">
+
+    <!-- 3. 外部樣式 (External CSS) -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+
+
+    <!-- 2. 內部樣式 (Internal CSS) -->
+    <style>
+        .gallery-item img {
+            border: 1px solid #e5e0d8;
+        }
+        .footer-box {
+            text-align: center;
+            padding: 30px 0;
+            font-size: 13px;
+            color: #888888;
+            background-color: #f2eee8;
+            border-top: 1px solid #e5e0d8;
+            letter-spacing: 0.5px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部選單導覽列 (已同步加上 Game 按鈕) -->
+    <div class="site-header">
+        <div class="brand-wrapper">
+            <span class="site-title">TING'S JOURNAL</span>
+            <span class="site-subtitle">DAILY NOTES & PORTFOLIO</span>
         </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Snake</div>
-      </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="game.html">Game</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="theme-toggle" class="theme-toggle-btn">🌙 深色</button></li>
+
+        </ul>
     </div>
-    <script>
-      var canvas = document.querySelector("#unity-canvas");
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
+    <!-- 1. 行內樣式 (In-Line CSS) 示範：三聯照片牆 -->
+    <div id="gallery" class="gallery-container" style="margin-top: 35px;">
+        <div class="gallery-item">
+            <img src="image/photo1.jpg" alt="生活剪影 1">
+        </div>
+        <div class="gallery-item">
+            <img src="image/me.jpg" alt="個人主要肖像">
+        </div>
+        <div class="gallery-item">
+            <img src="image/photo2.jpg" alt="生活剪影 2">
+        </div>
+    </div>
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/My_website.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/My_website.data",
-        frameworkUrl: buildUrl + "/My_website.framework.js",
-        codeUrl: buildUrl + "/My_website.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "DefaultCompany",
-        productName: "Snake",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
+    <!-- 中間標題與引言區 -->
+    <div id="about" class="intro-section">
+        <h1 class="main-slogan">記錄生活，也記錄成長</h1>
+        <br>
+        <p class="intro-text">
+            熱愛捕捉日常的光影細節，也享受親手編織網頁的探索過程。<br>
+            這裡存放著我的視覺筆記、學習心得與生活故事。
+        </p>
+        <a href="about.html" class="explore-btn">探索更多關於我 →</a>
+    </div>
 
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+    <!-- 三格特色亮點卡片 -->
+    <div class="features-container">
+        <div class="feature-box">
+            <img src="image/feat1.jpg" alt="日常攝影" class="feature-thumb">
+            <div class="feature-body">
+                <h3>日常攝影</h3>
+                <p>用鏡頭凝結日常的午後光線與街角角落，把平凡化作畫面裡的溫度。</p>
+            </div>
+        </div>
 
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
+        <div class="feature-box">
+            <img src="image/feat2.jpg" alt="前端學習" class="feature-thumb">
+            <div class="feature-body">
+                <h3>前端學習</h3>
+                <p>探索 HTML 與 CSS 的結構語言，從零打造乾淨、有溫度的個人網站。</p>
+            </div>
+        </div>
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
+        <div class="feature-box">
+            <img src="image/feat3.jpg" alt="生活隨筆" class="feature-thumb">
+            <div class="feature-body">
+                <h3>生活隨筆</h3>
+                <p>在忙碌的步調裡練習感受日常，寫下關於閱讀、設計與生活的思考。</p>
+            </div>
+        </div>
+    </div>
 
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
+    <!-- 頁尾 -->
+    <div id="contact" class="footer-box">
+        <p>© Ting. All Rights Reserved ｜ 網頁設計期末作業 ｜ <a href="contact.html">聯絡我</a></p>
+    </div>
+    <!-- 回到頂部浮動小按鈕 -->
+    <a href="#" class="back-to-top" title="回到頂部">↑</a>
 
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+    <script src="theme.js"></script>
 
-
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
-      }
-
-      document.querySelector("#unity-loading-bar").style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
-    </script>
-  </body>
+</body>
 </html>
