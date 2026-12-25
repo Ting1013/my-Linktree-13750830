@@ -111,7 +111,7 @@ body {
 
 /* 遊戲展示卡片容器 */
 .game-container {
-    max-width: 1020px;
+    max-width: 1160px;
     margin: 40px auto 60px auto;
     background-color: #ffffff;
     padding: 40px 30px;
@@ -137,27 +137,18 @@ body {
     line-height: 1.6;
 }
 
-/* 遊戲 iframe 外框：加上柔和深層陰影 */
+/* 遊戲 iframe 外框：合併乾淨版，預留底部全螢幕按鈕空間 */
 .game-frame-wrapper {
-    display: inline-block;
     width: 100%;
-    max-width: 960px;
+    max-width: 1024px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 10;
     border-radius: 8px;
     overflow: hidden;
     background-color: #1a1a1a;
     box-shadow: 
         0 8px 20px rgba(0, 0, 0, 0.15),
         0 16px 32px -4px rgba(0, 0, 0, 0.2);
-}
-
-.game-frame-wrapper {
-    width: 100%;
-    max-width: 960px;   /* 配合 Unity 預設寬度 */
-    margin: 0 auto;
-    aspect-ratio: 16 / 10; /* 鎖定與 Unity 一致的比例，不會變形 */
-    border-radius: 8px;
-    overflow: hidden;
-    background-color: #1a1a1a;
 }
 
 .game-frame-wrapper iframe {
